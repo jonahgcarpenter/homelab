@@ -60,8 +60,8 @@ spec:
         podMonitorSelectorNilUsesHelmValues: false
         podMonitorSelector: {}
 
-        retention: 7d
-        retentionSize: "80GB"
+        retention: 14d
+        retentionSize: "20GB"
 
         storageSpec:
           volumeClaimTemplate:
@@ -70,7 +70,7 @@ spec:
               accessModes: ["ReadWriteOnce"]
               resources:
                 requests:
-                  storage: 100Gi
+                  storage: 30Gi
 
         secrets:
           - llm-api-key

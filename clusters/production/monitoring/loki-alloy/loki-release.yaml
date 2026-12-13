@@ -35,7 +35,7 @@ spec:
         retention_enabled: true
 
       limits_config:
-        retention_period: 7d
+        retention_period: 14d
 
     deploymentMode: SingleBinary
 
@@ -43,7 +43,7 @@ spec:
       replicas: 1
       persistence:
         enabled: true
-        size: 10Gi
+        size: 5Gi
         storageClassName: "longhorn"
 
     # Zero out replica counts of other deployment modes
