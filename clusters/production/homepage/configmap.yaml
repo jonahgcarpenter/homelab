@@ -67,6 +67,9 @@ data:
         - Grafana:
             icon: grafana.png
             href: https://grafana.home.jonahsserver.com/
+        - Pelican:
+            icon: pelican-panel.png
+            href: https://pelican.home.jonahsserver.com/
         - Nestledger:
             icon: mdi-chart-donut
             href: https://nestledger.home.jonahsserver.com/
