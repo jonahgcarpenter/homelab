@@ -74,11 +74,6 @@ data:
             icon: mdi-chart-donut
             href: https://nestledger.home.jonahsserver.com/
 
-    - LLMs:
-        - Bifrost:
-            icon: "https://mintcdn.com/bifrost/qFMmk8bNSnvgFYDI/media/bifrost-logo.png?fit=max&auto=format&n=qFMmk8bNSnvgFYDI&q=85&s=6af701a560aee4103444fa017b226cf0"
-            href: https://bifrost.home.jonahsserver.com/
-
     - Security:
         - Vaultwarden:
             icon: vaultwarden.png

@@ -51,7 +51,6 @@
   <img src="https://img.shields.io/badge/Whisper--STT-74AA9C?style=for-the-badge&logo=openai&logoColor=white" alt="Whisper-STT"/>
   <img src="https://img.shields.io/badge/Hubble-1F59A3?style=for-the-badge&logo=cilium&logoColor=white" alt="Hubble"/>
   <img src="https://img.shields.io/badge/Cloudflare%20Tunnel-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Tunnel"/>
-  <img src="https://img.shields.io/badge/Bifrost%20LLM%20Gateway-111827?style=for-the-badge&logoColor=white" alt="Bifrost LLM Gateway"/>
 </p>
 
 - Ryzen 7 5825U 8C/16T 4.5GHz
@@ -88,8 +87,9 @@
 <p align="left">
   <img src="https://img.shields.io/badge/Proxmox-E57000?style=for-the-badge&logo=proxmox&logoColor=white" alt="Proxmox"/>
   <img src="https://img.shields.io/badge/TrueNAS-0095D5?style=for-the-badge&logo=truenas&logoColor=white" alt="TrueNAS"/>
-  <img src="https://img.shields.io/badge/vllm-%2330A2FF.svg?style=for-the-badge&logo=vllm&logoColor=white" alt="vLLM"/>
+  <img src="https://img.shields.io/badge/llama.cpp-000000?style=for-the-badge&logoColor=white" alt="Llama CPP"/>
   <img src="https://img.shields.io/badge/Frigate-000000?style=for-the-badge&logo=frigate&logoColor=white" alt="Frigate"/>
+  <img src="https://img.shields.io/badge/Pelican--Panel-0EA5E9?style=for-the-badge&logo=pelican&logoColor=white" alt="Pelican Panel"/>
 </p>
 
 - Ryzen 5 3600 6C/12T 3.6GHz
