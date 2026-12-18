@@ -27,7 +27,7 @@ spec:
 
       containers:
         - name: oswald-ai
-          image: ghcr.io/jonahgcarpenter/oswald-ai/oswald-ai:v5.3.7
+          image: ghcr.io/jonahgcarpenter/oswald-ai/oswald-ai:v5.3.8
           env:
             - name: GH_TOKEN
               valueFrom:
