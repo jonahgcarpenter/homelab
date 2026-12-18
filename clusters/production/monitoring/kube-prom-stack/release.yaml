@@ -4,6 +4,10 @@ metadata:
   name: kube-prometheus-stack
 spec:
   interval: 15m
+  install:
+    crds: CreateReplace
+  upgrade:
+    crds: CreateReplace
   chart:
     spec:
       chart: kube-prometheus-stack
