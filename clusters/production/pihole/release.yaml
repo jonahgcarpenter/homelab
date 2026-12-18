@@ -383,7 +383,6 @@ spec:
         - address=/truenas.home.jonahsserver.com/192.168.4.231
         - address=/unifi.home.jonahsserver.com/192.168.4.231
         - address=/vaultwarden.home.jonahsserver.com/192.168.4.231
-        - address=/bifrost.home.jonahsserver.com/192.168.4.231
         - address=/nestledger.home.jonahsserver.com/192.168.4.231
         - address=/kvm.home.jonahsserver.com/192.168.4.231
         - address=/pelican.home.jonahsserver.com/192.168.4.231
