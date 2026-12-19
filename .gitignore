@@ -1,12 +1,3 @@
 # Secrets 
 *unsealed*
 .env
-
-# Terraform
-.terraform/
-terraform.tfstate
-terraform.tfstate.backup
-
-# Temp Config Files
-kubeconfig.yaml
-talosconfig.yaml
