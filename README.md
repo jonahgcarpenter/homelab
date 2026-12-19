@@ -1,5 +1,12 @@
 # Homelab
 
+My homelab spans two sites:
+
+- **Oswald** — my primary rack at home
+- **JARVIS** — a secondary rack at my parents' house
+
+Both sites are (soon to be) managed from this repository with Flux CD.
+
 ## Oswald
 
 <p align="center">
@@ -104,3 +111,43 @@
 
 - 1500VA
 - 1440W
+
+## Jarvis Hardware
+
+### [U7 Lites](https://store.ui.com/us/en/category/all-wifi/products/u7-lite)
+
+### [Cloud Gateway Fiber](https://store.ui.com/us/en/category/cloud-gateways-compact/collections/cloud-gateway-fiber/products/ucg-fiber?variant=ucg-fiber)
+
+<p align="left">
+  <img src="https://img.shields.io/badge/WireGuard-88171A?style=for-the-badge&logo=wireguard&logoColor=white" alt="WireGuard"/>
+</p>
+
+- 3 2.5 GbE
+- 2.5 GbE PoE+
+- 10 GbE WAN
+- 2 10G SFP+
+
+### [PVE 1](https://www.lenovo.com/us/en/p/workstations/thinkstation-p-series/33ts3tpp520/33ts3tpp520?orgRef=https%253A%252F%252Fwww.google.com%252F&srsltid=AY6E963LWIHizYET-boKGaNNvyumWIMAKYO1NXXpT8FKmd8YGQNasFOr)
+
+<p align="left">
+  <img src="https://img.shields.io/badge/Proxmox-E57000?style=for-the-badge&logo=proxmox&logoColor=white" alt="Proxmox"/>
+  <img src="https://img.shields.io/badge/TrueNAS-0095D5?style=for-the-badge&logo=truenas&logoColor=white" alt="TrueNAS"/>
+  <img src="https://img.shields.io/badge/Frigate-000000?style=for-the-badge&logo=frigate&logoColor=white" alt="Frigate"/>
+  <img src="https://img.shields.io/badge/Home%20Assistant-41BDF5?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Home Assistant"/>
+  <img src="https://img.shields.io/badge/Pi--hole-96060C?style=for-the-badge&logo=pi-hole&logoColor=white" alt="Pi-hole"/>
+  <img src="https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white" alt="Prometheus"/>
+  <img src="https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white" alt="Grafana"/>
+  <img src="https://img.shields.io/badge/Vaultwarden-175DDC?style=for-the-badge&logo=vaultwarden&logoColor=white" alt="Vaultwarden"/>
+  <img src="https://img.shields.io/badge/Nginx%20Proxy%20Manager-F15833?style=for-the-badge&logo=nginxproxymanager&logoColor=white" alt="Nginx Proxy Manager"/>
+  <img src="https://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white" alt="Ollama"/>
+  <img src="https://img.shields.io/badge/Homepage-111111?style=for-the-badge&logo=homepage&logoColor=white" alt="Homepage"/>
+  <img src="https://img.shields.io/badge/Wyoming-2C3E50?style=for-the-badge" alt="Wyoming"/>
+  <img src="https://img.shields.io/badge/ComfyUI-1F6FEB?style=for-the-badge" alt="ComfyUI"/>
+</p>
+
+- Intel Xeon W-2135 6C/12T 3.7GHz
+- 6x8GB 2400MHz DDR4 ECC
+- 500GB NVMe
+- 2x2TB 3.5" Drive
+- NVIDIA Quadro P2000
+- RTX 3060Ti 8GB
