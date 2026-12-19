@@ -29,7 +29,7 @@
   "customManagers": [
     {
       "customType": "regex",
-      "managerFilePatterns": ["/clusters/production/tuppr/.+\\.yaml$/"],
+      "managerFilePatterns": ["/clusters/oswald/tuppr/.+\\.yaml$/"],
       "matchStrings": ["# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s*\\n\\s*version:\\s*(?<currentValue>\\S+)"]
     }
   ]
