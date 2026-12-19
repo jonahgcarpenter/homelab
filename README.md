@@ -1,10 +1,12 @@
-# Project Oswald (aka Homelab)
+# Homelab
+
+## Oswald
 
 <p align="center">
   <img width="100%" alt="Server Rack" src="https://github.com/user-attachments/assets/cef38747-6132-4cb6-8416-ddac41e4cb69" />
 </p>
 
-## Hardware
+## Oswald Hardware
 
 ### [Rack](https://sysracks.com/product/18u-24-depth-wall-mount-19-enclosure-srw-18-600/?srsltid=AfmBOooVzd62bt7PuxUhbTfJI8JVjD90CEOhDN1CtM2Ggj_Z5FPoegax#)
 
