@@ -5,7 +5,7 @@ metadata:
   labels:
     app: alp-web
 spec:
-  replicas: 1
+  replicas: 0
   selector:
     matchLabels:
       app: alp-web
@@ -69,7 +69,7 @@ metadata:
   labels:
     app: alp-web-tunnel
 spec:
-  replicas: 1
+  replicas: 0
   selector:
     matchLabels:
       app: alp-web-tunnel
