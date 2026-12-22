@@ -349,7 +349,7 @@ data:
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "sum by (id, name, type) (pve_guest_info{job=\"proxmox-ve-exporter\", instance=\"$instance\"})",
+              "expr": "sum by (id, name, type) (pve_guest_info{job=\"proxmox-ve-exporter\", node=~\"$node\"})",
               "format": "table",
               "instant": true,
               "interval": "",
@@ -364,7 +364,7 @@ data:
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "sum by (id) (pve_up{job=\"proxmox-ve-exporter\", instance=\"$instance\"} and on (id, instance) pve_guest_info)",
+              "expr": "sum by (id) (pve_up{job=\"proxmox-ve-exporter\"} and on (id, instance) pve_guest_info{job=\"proxmox-ve-exporter\", node=~\"$node\"})",
               "format": "table",
               "hide": false,
               "instant": true,
@@ -379,7 +379,7 @@ data:
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "sum by (id) (pve_cpu_usage_limit{job=\"proxmox-ve-exporter\", instance=\"$instance\"} and on (id, instance) pve_guest_info)",
+              "expr": "sum by (id) (pve_cpu_usage_limit{job=\"proxmox-ve-exporter\"} and on (id, instance) pve_guest_info{job=\"proxmox-ve-exporter\", node=~\"$node\"})",
               "format": "table",
               "hide": false,
               "instant": true,
@@ -394,7 +394,7 @@ data:
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "sum by (id) (pve_memory_size_bytes{job=\"proxmox-ve-exporter\", instance=\"$instance\"} and on (id, instance) pve_guest_info)",
+              "expr": "sum by (id) (pve_memory_size_bytes{job=\"proxmox-ve-exporter\"} and on (id, instance) pve_guest_info{job=\"proxmox-ve-exporter\", node=~\"$node\"})",
               "format": "table",
               "hide": false,
               "instant": true,
@@ -409,7 +409,7 @@ data:
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "sum by (id) (pve_memory_usage_bytes{job=\"proxmox-ve-exporter\", instance=\"$instance\",template!=\"1\"} / pve_memory_size_bytes and on (id, instance) pve_guest_info and on (id) pve_up==1)",
+              "expr": "sum by (id) (pve_memory_usage_bytes{job=\"proxmox-ve-exporter\",template!=\"1\"} / pve_memory_size_bytes and on (id, instance) pve_guest_info{job=\"proxmox-ve-exporter\", node=~\"$node\"} and on (id) pve_up==1)",
               "format": "table",
               "hide": false,
               "instant": true,
@@ -424,7 +424,7 @@ data:
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "sum by (id) (pve_disk_size_bytes{job=\"proxmox-ve-exporter\", instance=\"$instance\"} and on (id, instance) pve_guest_info)",
+              "expr": "sum by (id) (pve_disk_size_bytes{job=\"proxmox-ve-exporter\"} and on (id, instance) pve_guest_info{job=\"proxmox-ve-exporter\", node=~\"$node\"})",
               "format": "table",
               "hide": false,
               "instant": true,
@@ -439,7 +439,7 @@ data:
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "sum by (id) (pve_disk_usage_bytes{job=\"proxmox-ve-exporter\", instance=\"$instance\"} / pve_disk_size_bytes and on (id, instance) pve_guest_info{type=\"lxc\"})",
+              "expr": "sum by (id) (pve_disk_usage_bytes{job=\"proxmox-ve-exporter\"} / pve_disk_size_bytes and on (id, instance) pve_guest_info{type=\"lxc\", node=~\"$node\"})",
               "format": "table",
               "hide": false,
               "instant": true,
@@ -583,7 +583,7 @@ data:
                 "uid": "prometheus"
               },
               "editorMode": "code",
-              "expr": "pve_cpu_usage_ratio{job=\"proxmox-ve-exporter\", instance=\"$instance\"} and on(id) pve_node_info",
+              "expr": "pve_cpu_usage_ratio{job=\"proxmox-ve-exporter\"} and on(id) pve_node_info{job=\"proxmox-ve-exporter\", name=~\"$node\"}",
               "legendFormat": "__auto",
               "range": true,
               "refId": "usage"
@@ -595,7 +595,7 @@ data:
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "pve_cpu_usage_limit{job=\"proxmox-ve-exporter\", instance=\"$instance\"} and on(id) pve_node_info",
+              "expr": "pve_cpu_usage_limit{job=\"proxmox-ve-exporter\"} and on(id) pve_node_info{job=\"proxmox-ve-exporter\", name=~\"$node\"}",
               "format": "table",
               "hide": false,
               "instant": true,
@@ -698,7 +698,7 @@ data:
                 "type": "prometheus",
                 "uid": "prometheus"
               },
-              "expr": "pve_cpu_usage_ratio{job=\"proxmox-ve-exporter\", instance=\"$instance\"} / pve_cpu_usage_limit and on(id) pve_node_info",
+              "expr": "pve_cpu_usage_ratio{job=\"proxmox-ve-exporter\"} / pve_cpu_usage_limit and on(id) pve_node_info{job=\"proxmox-ve-exporter\", name=~\"$node\"}",
               "format": "time_series",
               "intervalFactor": 1,
               "legendFormat": "",
@@ -782,7 +782,7 @@ data:
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "pve_cpu_usage_limit{job=\"proxmox-ve-exporter\", instance=\"$instance\"} and on(id) pve_node_info",
+              "expr": "pve_cpu_usage_limit{job=\"proxmox-ve-exporter\"} and on(id) pve_node_info{job=\"proxmox-ve-exporter\", name=~\"$node\"}",
               "format": "table",
               "instant": true,
               "legendFormat": "__auto",
@@ -888,7 +888,7 @@ data:
                 "uid": "prometheus"
               },
               "editorMode": "code",
-              "expr": "pve_memory_usage_bytes{job=\"proxmox-ve-exporter\", instance=\"$instance\"} and on(id) pve_node_info",
+              "expr": "pve_memory_usage_bytes{job=\"proxmox-ve-exporter\"} and on(id) pve_node_info{job=\"proxmox-ve-exporter\", name=~\"$node\"}",
               "legendFormat": "__auto",
               "range": true,
               "refId": "usage"
@@ -900,7 +900,7 @@ data:
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "pve_memory_size_bytes{job=\"proxmox-ve-exporter\", instance=\"$instance\"} and on(id) pve_node_info",
+              "expr": "pve_memory_size_bytes{job=\"proxmox-ve-exporter\"} and on(id) pve_node_info{job=\"proxmox-ve-exporter\", name=~\"$node\"}",
               "format": "table",
               "hide": false,
               "instant": true,
@@ -1003,7 +1003,7 @@ data:
                 "type": "prometheus",
                 "uid": "prometheus"
               },
-              "expr": "pve_memory_usage_bytes{job=\"proxmox-ve-exporter\", instance=\"$instance\"} / pve_memory_size_bytes and on(id) pve_node_info",
+              "expr": "pve_memory_usage_bytes{job=\"proxmox-ve-exporter\"} / pve_memory_size_bytes and on(id) pve_node_info{job=\"proxmox-ve-exporter\", name=~\"$node\"}",
               "format": "time_series",
               "intervalFactor": 1,
               "legendFormat": "",
@@ -1115,7 +1115,7 @@ data:
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "pve_memory_usage_bytes{job=\"proxmox-ve-exporter\", instance=\"$instance\"} and on(id) pve_node_info",
+              "expr": "pve_memory_usage_bytes{job=\"proxmox-ve-exporter\"} and on(id) pve_node_info{job=\"proxmox-ve-exporter\", name=~\"$node\"}",
               "format": "table",
               "instant": true,
               "legendFormat": "__auto",
@@ -1129,7 +1129,7 @@ data:
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "pve_memory_size_bytes{job=\"proxmox-ve-exporter\", instance=\"$instance\"} and on(id) pve_node_info",
+              "expr": "pve_memory_size_bytes{job=\"proxmox-ve-exporter\"} and on(id) pve_node_info{job=\"proxmox-ve-exporter\", name=~\"$node\"}",
               "format": "table",
               "hide": false,
               "instant": true,
@@ -1144,7 +1144,7 @@ data:
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "pve_memory_size_bytes{job=\"proxmox-ve-exporter\", instance=\"$instance\"} and on(id) pve_node_info",
+              "expr": "pve_memory_size_bytes{job=\"proxmox-ve-exporter\"} and on(id) pve_node_info{job=\"proxmox-ve-exporter\", name=~\"$node\"}",
               "format": "table",
               "hide": false,
               "instant": true,
@@ -1268,7 +1268,7 @@ data:
                 "uid": "prometheus"
               },
               "editorMode": "code",
-              "expr": "((pve_cpu_usage_ratio{job=\"proxmox-ve-exporter\", instance=\"$instance\"} / pve_cpu_usage_limit{job=\"proxmox-ve-exporter\"}) * on(id, instance) group_left(name, type) pve_guest_info{job=\"proxmox-ve-exporter\"}) and on(id, instance) pve_up{job=\"proxmox-ve-exporter\"} == 1",
+              "expr": "((pve_cpu_usage_ratio{job=\"proxmox-ve-exporter\"} / pve_cpu_usage_limit{job=\"proxmox-ve-exporter\"}) * on(id, instance) group_left(name, type) pve_guest_info{job=\"proxmox-ve-exporter\", node=~\"$node\"}) and on(id, instance) pve_up{job=\"proxmox-ve-exporter\"} == 1",
               "format": "time_series",
               "interval": "",
               "intervalFactor": 4,
@@ -1378,7 +1378,7 @@ data:
                 "uid": "prometheus"
               },
               "editorMode": "code",
-              "expr": "(pve_memory_usage_bytes{job=\"proxmox-ve-exporter\", instance=\"$instance\"} / pve_memory_size_bytes{job=\"proxmox-ve-exporter\"} * on(id, instance) group_left(name, type) pve_guest_info{job=\"proxmox-ve-exporter\"}) and on(id, instance) pve_up{job=\"proxmox-ve-exporter\"} == 1",
+              "expr": "(pve_memory_usage_bytes{job=\"proxmox-ve-exporter\"} / pve_memory_size_bytes{job=\"proxmox-ve-exporter\"} * on(id, instance) group_left(name, type) pve_guest_info{job=\"proxmox-ve-exporter\", node=~\"$node\"}) and on(id, instance) pve_up{job=\"proxmox-ve-exporter\"} == 1",
               "format": "time_series",
               "interval": "",
               "intervalFactor": 4,
@@ -1466,7 +1466,7 @@ data:
                 "uid": "prometheus"
               },
               "exemplar": true,
-              "expr": "pve_disk_usage_bytes{job=\"proxmox-ve-exporter\", instance=\"$instance\", id=~\"storage/.+\"} / pve_disk_size_bytes * on (id, instance) group_left(storage) pve_storage_info",
+              "expr": "pve_disk_usage_bytes{job=\"proxmox-ve-exporter\", id=~\"storage/.+\"} / pve_disk_size_bytes * on (id, instance) group_left(storage) pve_storage_info{job=\"proxmox-ve-exporter\", node=~\"$node\"}",
               "format": "time_series",
               "instant": true,
               "interval": "",
@@ -1552,7 +1552,7 @@ data:
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "pve_disk_size_bytes{job=\"proxmox-ve-exporter\", instance=\"$instance\", id=~\"storage/.+\"} * on (id, instance) group_left(storage) pve_storage_info",
+              "expr": "pve_disk_size_bytes{job=\"proxmox-ve-exporter\", id=~\"storage/.+\"} * on (id, instance) group_left(storage) pve_storage_info{job=\"proxmox-ve-exporter\", node=~\"$node\"}",
               "format": "table",
               "instant": true,
               "interval": "",
@@ -1680,7 +1680,7 @@ data:
                 "uid": "prometheus"
               },
               "editorMode": "code",
-              "expr": "pve_disk_usage_bytes{job=\"proxmox-ve-exporter\", instance=\"$instance\"} / pve_disk_size_bytes{job=\"proxmox-ve-exporter\", instance=\"$instance\"} * on (id, instance) group_left(name, type) pve_guest_info{type=\"lxc\", job=\"proxmox-ve-exporter\"}",
+              "expr": "pve_disk_usage_bytes{job=\"proxmox-ve-exporter\"} / pve_disk_size_bytes{job=\"proxmox-ve-exporter\"} * on (id, instance) group_left(name, type) pve_guest_info{type=\"lxc\", job=\"proxmox-ve-exporter\", node=~\"$node\"}",
               "format": "time_series",
               "interval": "",
               "intervalFactor": 1,
@@ -1803,7 +1803,7 @@ data:
                 "uid": "prometheus"
               },
               "editorMode": "code",
-              "expr": "(rate(pve_network_receive_bytes{job=\"proxmox-ve-exporter\", instance=\"$instance\"}[5m]) * on(id, instance) group_left(name, type) pve_guest_info{job=\"proxmox-ve-exporter\"}) and on(id, instance) pve_up{job=\"proxmox-ve-exporter\"} == 1",
+              "expr": "(rate(pve_network_receive_bytes{job=\"proxmox-ve-exporter\"}[5m]) * on(id, instance) group_left(name, type) pve_guest_info{job=\"proxmox-ve-exporter\", node=~\"$node\"}) and on(id, instance) pve_up{job=\"proxmox-ve-exporter\"} == 1",
               "format": "time_series",
               "interval": "",
               "intervalFactor": 3,
@@ -1817,7 +1817,7 @@ data:
                 "uid": "prometheus"
               },
               "editorMode": "code",
-              "expr": "(rate(pve_network_transmit_bytes{job=\"proxmox-ve-exporter\", instance=\"$instance\"}[5m])* on(id, instance) group_left(name, type) pve_guest_info{job=\"proxmox-ve-exporter\"}) and on(id, instance) pve_up{job=\"proxmox-ve-exporter\"} == 1",
+              "expr": "(rate(pve_network_transmit_bytes{job=\"proxmox-ve-exporter\"}[5m])* on(id, instance) group_left(name, type) pve_guest_info{job=\"proxmox-ve-exporter\", node=~\"$node\"}) and on(id, instance) pve_up{job=\"proxmox-ve-exporter\"} == 1",
               "format": "time_series",
               "interval": "",
               "intervalFactor": 3,
@@ -1927,7 +1927,7 @@ data:
                 "uid": "prometheus"
               },
               "editorMode": "code",
-              "expr": "((rate(pve_disk_write_bytes{job=\"proxmox-ve-exporter\", instance=\"$instance\"}[5m]) + rate(pve_disk_read_bytes[5m])) * on(id, instance) group_left(name, type) pve_guest_info{job=\"proxmox-ve-exporter\"}) and on(id, instance) pve_up{job=\"proxmox-ve-exporter\"} == 1",
+              "expr": "((rate(pve_disk_write_bytes{job=\"proxmox-ve-exporter\"}[5m]) + rate(pve_disk_read_bytes[5m])) * on(id, instance) group_left(name, type) pve_guest_info{job=\"proxmox-ve-exporter\", node=~\"$node\"}) and on(id, instance) pve_up{job=\"proxmox-ve-exporter\"} == 1",
               "format": "time_series",
               "interval": "",
               "intervalFactor": 2,
@@ -2024,8 +2024,8 @@ data:
           "targets": [
             {
               "editorMode": "code",
-              "expr": "node_hwmon_temp_celsius{job=\"proxmox-exporter\", chip=~\"pci.*\", sensor=\"temp1\"}",
-              "legendFormat": "CPU",
+              "expr": "node_hwmon_temp_celsius{job=\"proxmox-exporter\", node=~\"$node\", chip=~\"pci.*|platform_coretemp.*\", sensor=\"temp1\"}",
+              "legendFormat": "CPU ({{node}})",
               "range": true,
               "refId": "A"
             },
@@ -2035,10 +2035,10 @@ data:
                 "uid": "prometheus"
               },
               "editorMode": "code",
-              "expr": "node_hwmon_temp_celsius{job=\"proxmox-exporter\", chip=~\"platform.*\", sensor=\"temp1\"}",
+              "expr": "max by (node, label) (node_hwmon_temp_celsius{job=\"proxmox-exporter\", node=~\"$node\"} * on(chip, sensor) group_left(label) node_hwmon_sensor_label{job=\"proxmox-exporter\", node=~\"$node\", label=~\"SYSTIN|Ambient\"})",
               "hide": false,
               "instant": false,
-              "legendFormat": "Motherboard",
+              "legendFormat": "Motherboard ({{node}})",
               "range": true,
               "refId": "B"
             },
@@ -2048,10 +2048,10 @@ data:
                 "uid": "prometheus"
               },
               "editorMode": "code",
-              "expr": "node_hwmon_temp_celsius{job=\"proxmox-exporter\", chip=~\"nvme.*\", sensor=\"temp1\"}",
+              "expr": "node_hwmon_temp_celsius{job=\"proxmox-exporter\", node=~\"$node\", chip=~\"nvme.*\", sensor=\"temp1\"}",
               "hide": false,
               "instant": false,
-              "legendFormat": "NVMe Drive",
+              "legendFormat": "NVMe Drive ({{node}})",
               "range": true,
               "refId": "C"
             },
@@ -2061,12 +2061,25 @@ data:
                 "uid": "prometheus"
               },
               "editorMode": "code",
-              "expr": "node_hwmon_temp_celsius{job=\"proxmox-exporter\", chip=\"0000:08:01_0_0000:09:00_0\", sensor=\"temp2\"}",
+              "expr": "node_hwmon_temp_celsius{job=\"proxmox-exporter\", node=~\"$node\", chip=\"0000:08:01_0_0000:09:00_0\", sensor=\"temp2\"}",
               "hide": false,
               "instant": false,
-              "legendFormat": "GPU",
+              "legendFormat": "GPU ({{node}})",
               "range": true,
               "refId": "D"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+              },
+              "editorMode": "code",
+              "expr": "max by (node, disk) ((smartmon_temperature_celsius_raw_value{job=\"proxmox-exporter\", node=~\"$node\", type=\"sat\"} or smartmon_airflow_temperature_cel_raw_value{job=\"proxmox-exporter\", node=~\"$node\", type=\"sat\"}) and on (instance, disk) smartmon_device_info{job=\"proxmox-exporter\", node=~\"$node\", type=\"sat\", model_family=~\".*SSD.*\"})",
+              "hide": false,
+              "instant": false,
+              "legendFormat": "SSD {{disk}} ({{node}})",
+              "range": true,
+              "refId": "E"
             }
           ],
           "title": "Temperatures",
@@ -2084,25 +2097,31 @@ data:
         "list": [
           {
             "current": {
-              "text": "exporter-proxmox.monitoring.svc.cluster.local:9221",
-              "value": "exporter-proxmox.monitoring.svc.cluster.local:9221"
+              "selected": true,
+              "text": "All",
+              "value": "$__all"
             },
             "datasource": {
               "type": "prometheus",
               "uid": "prometheus"
             },
-            "definition": "label_values(pve_node_info{job=\"proxmox-ve-exporter\"}, instance)",
-            "includeAll": false,
-            "name": "instance",
+            "definition": "label_values(pve_node_info{job=\"proxmox-ve-exporter\"}, name)",
+            "includeAll": true,
+            "allValue": ".+",
+            "label": "Node",
+            "multi": false,
+            "name": "node",
             "options": [],
             "query": {
-              "query": "label_values(pve_node_info{job=\"proxmox-ve-exporter\"}, instance)",
-              "refId": "Prometheus-instance-Variable-Query"
+              "query": "label_values(pve_node_info{job=\"proxmox-ve-exporter\"}, name)",
+              "refId": "Prometheus-node-Variable-Query"
             },
             "refresh": 2,
             "regex": "",
-            "sort": 1,
-            "type": "query"
+            "skipUrlSync": false,
+            "sort": 2,
+            "type": "query",
+            "hide": 0
           }
         ]
       },
@@ -2114,5 +2133,5 @@ data:
       "timezone": "",
       "title": "Proxmox VE",
       "uid": "Dp7Cd57Zza",
-      "version": 4
+      "version": 7
     }

@@ -188,8 +188,8 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "High CPU Temperature on {{ $labels.instance }}"
-            description: 'The CPU Die temperature is {{ $value | printf "%.1f" }}°C (Threshold: 80°C).'
+            summary: "High CPU temperature on {{ $labels.node }}"
+            description: 'CPU package temperature on {{ $labels.node }} is {{ $value | printf "%.1f" }}°C (Threshold: 80°C).'
 
         # Triggers if MB Temp >60C for 5mins
         - alert: ProxmoxMotherboardTempHigh
@@ -198,8 +198,8 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "High Motherboard Temperature on {{ $labels.instance }}"
-            description: 'The System/Motherboard temperature is {{ $value | printf "%.1f" }}°C. Check case fans.'
+            summary: "High motherboard temperature on {{ $labels.node }}"
+            description: 'System/motherboard temperature on {{ $labels.node }} is {{ $value | printf "%.1f" }}°C. Check case fans.'
 
         # Triggers if NVMe >75C for 5mins
         - alert: ProxmoxNVMeTempHigh
@@ -208,18 +208,18 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "High NVMe Temperature on {{ $labels.instance }}"
-            description: 'The NVMe drive temperature is {{ $value | printf "%.1f" }}°C (Threshold: 75°C).'
+            summary: "High NVMe temperature on {{ $labels.node }}"
+            description: 'NVMe drive temperature on {{ $labels.node }} is {{ $value | printf "%.1f" }}°C (Threshold: 75°C).'
 
         # Triggers if GPU >80C for 5mins
         - alert: ProxmoxGPUTempHigh
-          expr: max by (instance) (node_hwmon_temp_celsius{job="proxmox-exporter", chip="0000:08:01_0_0000:09:00_0", sensor="temp2"}) > 80
+          expr: max by (node, instance) (node_hwmon_temp_celsius{job="proxmox-exporter", chip="0000:08:01_0_0000:09:00_0", sensor="temp2"}) > 80
           for: 5m
           labels:
             severity: warning
           annotations:
-            summary: "High GPU Temperature on {{ $labels.instance }}"
-            description: 'The GPU temperature is {{ $value | printf "%.1f" }}°C (Threshold: 80°C).'
+            summary: "High GPU temperature on {{ $labels.node }}"
+            description: 'GPU temperature on {{ $labels.node }} is {{ $value | printf "%.1f" }}°C (Threshold: 80°C).'
 
         - alert: ProxmoxDiskSmartHealthFailed
           expr: |
@@ -228,14 +228,14 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "SMART health check failed for {{ $labels.disk }} on {{ $labels.instance }}"
-            description: "Disk {{ $labels.disk }} on {{ $labels.instance }} has failed its SMART health assessment."
+            summary: "SMART health check failed for {{ $labels.disk }} on {{ $labels.node }}"
+            description: "Disk {{ $labels.disk }} on {{ $labels.node }} has failed its SMART health assessment."
 
         - alert: ProxmoxDiskMissing
           expr: |
             (
               (
-                count by (instance) (
+                count by (node, instance) (
                   smartmon_device_info{job="proxmox-exporter", instance="192.168.4.73:9100"}
                 )
                 or on (instance)
@@ -247,7 +247,7 @@ spec:
             or
             (
               (
-                count by (instance) (
+                count by (node, instance) (
                   smartmon_device_info{job="proxmox-exporter", instance="192.168.4.101:9100"}
                 )
                 or on (instance)
@@ -260,8 +260,8 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "A monitored Proxmox disk is missing on {{ $labels.instance }}"
-            description: "SMART metrics are below the expected disk count for {{ $labels.instance }} ({{ $value | humanize }} disks reported; expected 5 on oswald-pve-0 and 1 on oswald-pve-1)."
+            summary: "A monitored Proxmox disk is missing on {{ $labels.node }}"
+            description: "SMART metrics are below the expected disk count for {{ $labels.node }} ({{ $value | humanize }} disks reported; expected 5 on oswald-pve-0 and 1 on oswald-pve-1)."
 
         - alert: ProxmoxDiskPendingSectors
           expr: |
@@ -270,12 +270,12 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "Pending sectors detected on {{ $labels.disk }} on {{ $labels.instance }}"
-            description: "Disk {{ $labels.disk }} on {{ $labels.instance }} has {{ $value | humanize }} sectors waiting to be remapped."
+            summary: "Pending sectors detected on {{ $labels.disk }} on {{ $labels.node }}"
+            description: "Disk {{ $labels.disk }} on {{ $labels.node }} has {{ $value | humanize }} sectors waiting to be remapped."
 
         - alert: ProxmoxDiskUncorrectableSectors
           expr: |
-            sum by (instance, disk, type) (
+            sum by (node, instance, disk, type) (
               smartmon_offline_uncorrectable_raw_value{job="proxmox-exporter"}
               or
               smartmon_reported_uncorrect_raw_value{job="proxmox-exporter"}
@@ -284,18 +284,22 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "Uncorrectable sectors detected on {{ $labels.disk }} on {{ $labels.instance }}"
-            description: "Disk {{ $labels.disk }} on {{ $labels.instance }} has {{ $value | humanize }} uncorrectable sector errors."
+            summary: "Uncorrectable sectors detected on {{ $labels.disk }} on {{ $labels.node }}"
+            description: "Disk {{ $labels.disk }} on {{ $labels.node }} has {{ $value | humanize }} uncorrectable sector errors."
 
         - alert: ProxmoxDiskTemperatureCritical
           expr: |
-            smartmon_temperature_celsius_raw_value{job="proxmox-exporter", type="sat"} > 55
+            (
+              smartmon_temperature_celsius_raw_value{job="proxmox-exporter", type="sat"} > 55
+              or
+              smartmon_airflow_temperature_cel_raw_value{job="proxmox-exporter", type="sat"} > 55
+            )
           for: 5m
           labels:
             severity: critical
           annotations:
-            summary: "Critical disk temperature on {{ $labels.disk }} on {{ $labels.instance }}"
-            description: 'Disk {{ $labels.disk }} on {{ $labels.instance }} has been at {{ $value | printf "%.1f" }}°C for over 5 minutes.'
+            summary: "Critical disk temperature on {{ $labels.disk }} on {{ $labels.node }}"
+            description: 'Disk {{ $labels.disk }} on {{ $labels.node }} has been at {{ $value | printf "%.1f" }}°C for over 5 minutes.'
 
         - alert: ProxmoxSmartCollectorStale
           expr: |
@@ -304,8 +308,8 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "SMART metrics are stale for {{ $labels.disk }} on {{ $labels.instance }}"
-            description: "SMART collection for {{ $labels.disk }} on {{ $labels.instance }} has not completed in {{ $value | humanizeDuration }}."
+            summary: "SMART metrics are stale for {{ $labels.disk }} on {{ $labels.node }}"
+            description: "SMART collection for {{ $labels.disk }} on {{ $labels.node }} has not completed in {{ $value | humanizeDuration }}."
 
         - alert: ProxmoxDiskSmartUnavailable
           expr: |
@@ -316,8 +320,8 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "SMART is unavailable for {{ $labels.disk }} on {{ $labels.instance }}"
-            description: "SMART monitoring is unavailable or disabled for SATA disk {{ $labels.disk }} on {{ $labels.instance }}."
+            summary: "SMART is unavailable for {{ $labels.disk }} on {{ $labels.node }}"
+            description: "SMART monitoring is unavailable or disabled for SATA disk {{ $labels.disk }} on {{ $labels.node }}."
 
         - alert: ProxmoxDiskReallocatedSectors
           expr: |
@@ -326,8 +330,8 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "Reallocated sectors detected on {{ $labels.disk }} on {{ $labels.instance }}"
-            description: "Disk {{ $labels.disk }} on {{ $labels.instance }} has {{ $value | humanize }} reallocated sectors."
+            summary: "Reallocated sectors detected on {{ $labels.disk }} on {{ $labels.node }}"
+            description: "Disk {{ $labels.disk }} on {{ $labels.node }} has {{ $value | humanize }} reallocated sectors."
 
         - alert: ProxmoxDiskCrcErrorsIncreasing
           expr: |
@@ -336,21 +340,29 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "CRC errors are increasing on {{ $labels.disk }} on {{ $labels.instance }}"
-            description: "Disk {{ $labels.disk }} on {{ $labels.instance }} recorded {{ $value | humanize }} additional UDMA CRC errors in the last hour. Check its data and power connections."
+            summary: "CRC errors are increasing on {{ $labels.disk }} on {{ $labels.node }}"
+            description: "Disk {{ $labels.disk }} on {{ $labels.node }} recorded {{ $value | humanize }} additional UDMA CRC errors in the last hour. Check its data and power connections."
 
         - alert: ProxmoxDiskTemperatureHigh
           expr: |
             (
-              smartmon_temperature_celsius_raw_value{job="proxmox-exporter", type="sat"} > 45
+              max by (node, instance, disk, type) (
+                smartmon_temperature_celsius_raw_value{job="proxmox-exporter", type="sat"}
+                or
+                smartmon_airflow_temperature_cel_raw_value{job="proxmox-exporter", type="sat"}
+              ) > 45
             )
             and on (instance, disk, type)
             (
-              smartmon_temperature_celsius_raw_value{job="proxmox-exporter", type="sat"} <= 55
+              max by (node, instance, disk, type) (
+                smartmon_temperature_celsius_raw_value{job="proxmox-exporter", type="sat"}
+                or
+                smartmon_airflow_temperature_cel_raw_value{job="proxmox-exporter", type="sat"}
+              ) <= 55
             )
           for: 15m
           labels:
             severity: warning
           annotations:
-            summary: "High disk temperature on {{ $labels.disk }} on {{ $labels.instance }}"
-            description: 'Disk {{ $labels.disk }} on {{ $labels.instance }} has been at {{ $value | printf "%.1f" }}°C for over 15 minutes.'
+            summary: "High disk temperature on {{ $labels.disk }} on {{ $labels.node }}"
+            description: 'Disk {{ $labels.disk }} on {{ $labels.node }} has been at {{ $value | printf "%.1f" }}°C for over 15 minutes.'
