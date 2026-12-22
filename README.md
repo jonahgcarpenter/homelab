@@ -112,7 +112,7 @@ Both sites are (soon to be) managed from this repository with Flux CD.
 - 1500VA
 - 1440W
 
-## Jarvis Hardware
+## JARVIS Hardware
 
 ### [U7 Lites](https://store.ui.com/us/en/category/all-wifi/products/u7-lite)
 
