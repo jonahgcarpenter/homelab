@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - ./pve-0
+  - ./pve-1
   - ./unifi
   - ./truenas
   - ./kvm
