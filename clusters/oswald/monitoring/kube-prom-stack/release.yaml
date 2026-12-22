@@ -86,6 +86,11 @@ spec:
           - job_name: "proxmox-exporter"
             static_configs:
               - targets: ["192.168.4.73:9100"]
+                labels:
+                  node: "oswald-pve-0"
+              - targets: ["192.168.4.101:9100"]
+                labels:
+                  node: "oswald-pve-1"
           - job_name: "proxmox-ve-exporter"
             metrics_path: /pve
             params:

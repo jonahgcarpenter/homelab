@@ -27,14 +27,14 @@ spec:
                 pve_up{instance="exporter-proxmox.monitoring.svc.cluster.local:9221", job="proxmox-ve-exporter"} offset 23h
               )
             )
-            * on (id, instance) group_left(name, type)
+            * on (id, instance) group_left(name, type, node)
             pve_guest_info{instance="exporter-proxmox.monitoring.svc.cluster.local:9221", job="proxmox-ve-exporter", template!="1"}
           for: 5m
           labels:
             severity: critical
           annotations:
-            summary: "Proxmox guest {{ $labels.name }} is down"
-            description: "The Proxmox {{ $labels.type }} '{{ $labels.name }}' (ID: {{ $labels.id }}) is not running and was running for the majority of the previous 24 hours."
+            summary: "Proxmox guest {{ $labels.name }} on {{ $labels.node }} is down"
+            description: "The Proxmox {{ $labels.type }} '{{ $labels.name }}' (ID: {{ $labels.id }}) on {{ $labels.node }} is not running and was running for the majority of the previous 24 hours."
 
         # Notifies if Host CPU usage is >75% for 10mins
         - alert: ProxmoxHostCpuHigh
@@ -60,15 +60,15 @@ spec:
                 /
                 pve_disk_size_bytes{instance="exporter-proxmox.monitoring.svc.cluster.local:9221", id=~"storage/.+", job="proxmox-ve-exporter"}
               )
-              * on (id, instance) group_left(storage)
+              * on (id, instance) group_left(storage, node)
               pve_storage_info{instance="exporter-proxmox.monitoring.svc.cluster.local:9221", storage!="local", job="proxmox-ve-exporter"}
             ) > 0.75
           for: 5m
           labels:
             severity: warning
           annotations:
-            summary: "Proxmox storage {{ $labels.storage }} usage high"
-            description: "The Proxmox storage pool '{{ $labels.storage }}' (ID: {{ $labels.id }}) has disk usage of {{ $value | humanizePercentage }} (Threshold: 80%)."
+            summary: "Proxmox storage {{ $labels.storage }} on {{ $labels.node }} usage high"
+            description: "The Proxmox storage pool '{{ $labels.storage }}' (ID: {{ $labels.id }}) on {{ $labels.node }} has disk usage of {{ $value | humanizePercentage }} (Threshold: 80%)."
 
         # Notifies if Host RAM usage is >75% for 10mins
         - alert: ProxmoxHostMemoryHigh
@@ -99,7 +99,7 @@ spec:
                   /
                   pve_cpu_usage_limit{instance="exporter-proxmox.monitoring.svc.cluster.local:9221", job="proxmox-ve-exporter"}
                 )
-                * on (id, instance) group_left(name, type)
+                * on (id, instance) group_left(name, type, node)
                 pve_guest_info{instance="exporter-proxmox.monitoring.svc.cluster.local:9221", job="proxmox-ve-exporter", template!="1"}
               )
               and on (id, instance)
@@ -109,8 +109,8 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "Proxmox guest {{ $labels.name }} CPU usage high"
-            description: "The Proxmox {{ $labels.type }} '{{ $labels.name }}' (ID: {{ $labels.id }}) has a CPU usage of {{ $value | humanizePercentage }}."
+            summary: "Proxmox guest {{ $labels.name }} on {{ $labels.node }} CPU usage high"
+            description: "The Proxmox {{ $labels.type }} '{{ $labels.name }}' (ID: {{ $labels.id }}) on {{ $labels.node }} has a CPU usage of {{ $value | humanizePercentage }}."
 
         # Notifies if LXC RAM usage is >75% for 10mins
         - alert: ProxmoxLxcGuestMemoryHigh
@@ -122,7 +122,7 @@ spec:
                   /
                   pve_memory_size_bytes{instance="exporter-proxmox.monitoring.svc.cluster.local:9221", job="proxmox-ve-exporter"}
                 )
-                * on (id, instance) group_left(name, type)
+                * on (id, instance) group_left(name, type, node)
                 pve_guest_info{instance="exporter-proxmox.monitoring.svc.cluster.local:9221", job="proxmox-ve-exporter", template!="1", type="lxc", id!="lxc/103"}
               )
               and on (id, instance)
@@ -132,8 +132,8 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "Proxmox LXC {{ $labels.name }} memory usage high"
-            description: "The Proxmox LXC '{{ $labels.name }}' (ID: {{ $labels.id }}) has memory usage of {{ $value | humanizePercentage }} (Threshold: 75%)."
+            summary: "Proxmox LXC {{ $labels.name }} on {{ $labels.node }} memory usage high"
+            description: "The Proxmox LXC '{{ $labels.name }}' (ID: {{ $labels.id }}) on {{ $labels.node }} has memory usage of {{ $value | humanizePercentage }} (Threshold: 75%)."
 
         # Notifies if VM RAM usage is >95% for 10mins
         - alert: ProxmoxVmGuestMemoryHigh
@@ -145,7 +145,7 @@ spec:
                   /
                   pve_memory_size_bytes{instance="exporter-proxmox.monitoring.svc.cluster.local:9221", job="proxmox-ve-exporter"}
                 )
-                * on (id, instance) group_left(name, type)
+                * on (id, instance) group_left(name, type, node)
                 pve_guest_info{instance="exporter-proxmox.monitoring.svc.cluster.local:9221", job="proxmox-ve-exporter", template!="1", type="qemu"}
               )
               and on (id, instance)
@@ -155,8 +155,8 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "Proxmox VM {{ $labels.name }} memory usage high"
-            description: "The Proxmox VM (QEMU) '{{ $labels.name }}' (ID: {{ $labels.id }}) has memory usage of {{ $value | humanizePercentage }} (Threshold: 90%)."
+            summary: "Proxmox VM {{ $labels.name }} on {{ $labels.node }} memory usage high"
+            description: "The Proxmox VM (QEMU) '{{ $labels.name }}' (ID: {{ $labels.id }}) on {{ $labels.node }} has memory usage of {{ $value | humanizePercentage }} (Threshold: 90%)."
 
         # Notifies if LXC disk usage is >80% for 5mins
         - alert: ProxmoxLxcGuestDiskHigh
@@ -168,7 +168,7 @@ spec:
                   /
                   pve_disk_size_bytes{instance="exporter-proxmox.monitoring.svc.cluster.local:9221", job="proxmox-ve-exporter"}
                 )
-                * on (id, instance) group_left(name, type)
+                * on (id, instance) group_left(name, type, node)
                 pve_guest_info{instance="exporter-proxmox.monitoring.svc.cluster.local:9221", job="proxmox-ve-exporter", template!="1", type="lxc"}
               )
               and on (id, instance)
@@ -178,12 +178,12 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "Proxmox LXC {{ $labels.name }} disk usage high"
-            description: "The Proxmox LXC '{{ $labels.name }}' (ID: {{ $labels.id }}) has disk usage of {{ $value | humanizePercentage }} (Threshold: 80%)."
+            summary: "Proxmox LXC {{ $labels.name }} on {{ $labels.node }} disk usage high"
+            description: "The Proxmox LXC '{{ $labels.name }}' (ID: {{ $labels.id }}) on {{ $labels.node }} has disk usage of {{ $value | humanizePercentage }} (Threshold: 80%)."
 
         # Notifies if CPU is >80C for 5mins
         - alert: ProxmoxCPUTempHigh
-          expr: node_hwmon_temp_celsius{job="proxmox-exporter", chip=~"pci.*", sensor="temp1"} > 80
+          expr: node_hwmon_temp_celsius{job="proxmox-exporter", chip=~"pci.*|platform_coretemp.*", sensor="temp1"} > 80
           for: 5m
           labels:
             severity: warning
@@ -193,7 +193,7 @@ spec:
 
         # Triggers if MB Temp >60C for 5mins
         - alert: ProxmoxMotherboardTempHigh
-          expr: node_hwmon_temp_celsius{job="proxmox-exporter", chip=~"platform.*", sensor="temp1"} > 60
+          expr: node_hwmon_temp_celsius{job="proxmox-exporter", chip=~"platform_nct6775.*", sensor="temp1"} > 60
           for: 5m
           labels:
             severity: warning
@@ -228,20 +228,40 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "SMART health check failed for {{ $labels.disk }}"
+            summary: "SMART health check failed for {{ $labels.disk }} on {{ $labels.instance }}"
             description: "Disk {{ $labels.disk }} on {{ $labels.instance }} has failed its SMART health assessment."
 
         - alert: ProxmoxDiskMissing
           expr: |
-            (count(smartmon_device_info{job="proxmox-exporter"}) < 4)
-            and on ()
-            (max(up{job="proxmox-exporter"}) == 1)
+            (
+              (
+                count by (instance) (
+                  smartmon_device_info{job="proxmox-exporter", instance="192.168.4.73:9100"}
+                )
+                or on (instance)
+                (up{job="proxmox-exporter", instance="192.168.4.73:9100"} * 0)
+              ) < 5
+            )
+            and on (instance)
+            (up{job="proxmox-exporter", instance="192.168.4.73:9100"} == 1)
+            or
+            (
+              (
+                count by (instance) (
+                  smartmon_device_info{job="proxmox-exporter", instance="192.168.4.101:9100"}
+                )
+                or on (instance)
+                (up{job="proxmox-exporter", instance="192.168.4.101:9100"} * 0)
+              ) < 1
+            )
+            and on (instance)
+            (up{job="proxmox-exporter", instance="192.168.4.101:9100"} == 1)
           for: 10m
           labels:
             severity: critical
           annotations:
-            summary: "A monitored Proxmox disk is missing"
-            description: "Only {{ $value | humanize }} of the four expected Proxmox disks have SMART metrics."
+            summary: "A monitored Proxmox disk is missing on {{ $labels.instance }}"
+            description: "SMART metrics are below the expected disk count for {{ $labels.instance }} ({{ $value | humanize }} disks reported; expected 5 on oswald-pve-0 and 1 on oswald-pve-1)."
 
         - alert: ProxmoxDiskPendingSectors
           expr: |
@@ -250,8 +270,8 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "Pending sectors detected on {{ $labels.disk }}"
-            description: "Disk {{ $labels.disk }} has {{ $value | humanize }} sectors waiting to be remapped."
+            summary: "Pending sectors detected on {{ $labels.disk }} on {{ $labels.instance }}"
+            description: "Disk {{ $labels.disk }} on {{ $labels.instance }} has {{ $value | humanize }} sectors waiting to be remapped."
 
         - alert: ProxmoxDiskUncorrectableSectors
           expr: |
@@ -264,8 +284,8 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "Uncorrectable sectors detected on {{ $labels.disk }}"
-            description: "Disk {{ $labels.disk }} has {{ $value | humanize }} uncorrectable sector errors."
+            summary: "Uncorrectable sectors detected on {{ $labels.disk }} on {{ $labels.instance }}"
+            description: "Disk {{ $labels.disk }} on {{ $labels.instance }} has {{ $value | humanize }} uncorrectable sector errors."
 
         - alert: ProxmoxDiskTemperatureCritical
           expr: |
@@ -274,8 +294,8 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "Critical disk temperature on {{ $labels.disk }}"
-            description: 'Disk {{ $labels.disk }} has been at {{ $value | printf "%.1f" }}°C for over 5 minutes.'
+            summary: "Critical disk temperature on {{ $labels.disk }} on {{ $labels.instance }}"
+            description: 'Disk {{ $labels.disk }} on {{ $labels.instance }} has been at {{ $value | printf "%.1f" }}°C for over 5 minutes.'
 
         - alert: ProxmoxSmartCollectorStale
           expr: |
@@ -284,8 +304,8 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "SMART metrics are stale for {{ $labels.disk }}"
-            description: "SMART collection for {{ $labels.disk }} has not completed in {{ $value | humanizeDuration }}."
+            summary: "SMART metrics are stale for {{ $labels.disk }} on {{ $labels.instance }}"
+            description: "SMART collection for {{ $labels.disk }} on {{ $labels.instance }} has not completed in {{ $value | humanizeDuration }}."
 
         - alert: ProxmoxDiskSmartUnavailable
           expr: |
@@ -296,8 +316,8 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "SMART is unavailable for {{ $labels.disk }}"
-            description: "SMART monitoring is unavailable or disabled for SATA disk {{ $labels.disk }}."
+            summary: "SMART is unavailable for {{ $labels.disk }} on {{ $labels.instance }}"
+            description: "SMART monitoring is unavailable or disabled for SATA disk {{ $labels.disk }} on {{ $labels.instance }}."
 
         - alert: ProxmoxDiskReallocatedSectors
           expr: |
@@ -306,8 +326,8 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "Reallocated sectors detected on {{ $labels.disk }}"
-            description: "Disk {{ $labels.disk }} has {{ $value | humanize }} reallocated sectors."
+            summary: "Reallocated sectors detected on {{ $labels.disk }} on {{ $labels.instance }}"
+            description: "Disk {{ $labels.disk }} on {{ $labels.instance }} has {{ $value | humanize }} reallocated sectors."
 
         - alert: ProxmoxDiskCrcErrorsIncreasing
           expr: |
@@ -316,8 +336,8 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "CRC errors are increasing on {{ $labels.disk }}"
-            description: "Disk {{ $labels.disk }} recorded {{ $value | humanize }} additional UDMA CRC errors in the last hour. Check its data and power connections."
+            summary: "CRC errors are increasing on {{ $labels.disk }} on {{ $labels.instance }}"
+            description: "Disk {{ $labels.disk }} on {{ $labels.instance }} recorded {{ $value | humanize }} additional UDMA CRC errors in the last hour. Check its data and power connections."
 
         - alert: ProxmoxDiskTemperatureHigh
           expr: |
@@ -332,5 +352,5 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "High disk temperature on {{ $labels.disk }}"
-            description: 'Disk {{ $labels.disk }} has been at {{ $value | printf "%.1f" }}°C for over 15 minutes.'
+            summary: "High disk temperature on {{ $labels.disk }} on {{ $labels.instance }}"
+            description: 'Disk {{ $labels.disk }} on {{ $labels.instance }} has been at {{ $value | printf "%.1f" }}°C for over 15 minutes.'
