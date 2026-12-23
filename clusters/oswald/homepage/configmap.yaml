@@ -34,10 +34,20 @@ data:
             href: https://pve-0.home.jonahsserver.com/
             widget:
               type: proxmox
-              url: {{HOMEPAGE_VAR_PROXMOX_PVE0_URL}}
+              url: "https://192.168.4.73:8006"
               username: "{{HOMEPAGE_VAR_PROXMOX_USERNAME}}"
               password: "{{HOMEPAGE_VAR_PROXMOX_API_TOKEN}}"
               node: oswald-pve-0
+              fields: ["vms", "lxc", "resources.cpu", "resources.mem"]
+        - PVE-1:
+            icon: proxmox.png
+            href: https://pve-1.home.jonahsserver.com/
+            widget:
+              type: proxmox
+              url: "https://192.168.4.101:8006"
+              username: "{{HOMEPAGE_VAR_PROXMOX_USERNAME}}"
+              password: "{{HOMEPAGE_VAR_PROXMOX_API_TOKEN}}"
+              node: oswald-pve-1
               fields: ["vms", "lxc", "resources.cpu", "resources.mem"]
         - TrueNAS:
             icon: truenas.png
@@ -56,12 +66,30 @@ data:
         - PiHole:
             icon: pi-hole.png
             href: https://pihole.home.jonahsserver.com/admin
-            # widget:
-            #   type: pihole
-            #   url: http://pihole-web.pihole
-            #   version: 6
-            #   key: {{HOMEPAGE_VAR_PIHOLE_PASSWORD}}
-            #   fields: ["queries", "blocked", "blocked_percent", "gravity"]
+            widget:
+              type: prometheusmetric
+              url: http://kube-prometheus-stack-prometheus.monitoring:9090
+              refreshInterval: 10000
+              metrics:
+                - label: Queries
+                  query: sum(pihole_dns_queries_all_types)
+                  format:
+                    type: number
+                - label: Blocked
+                  query: sum(pihole_ads_blocked_today)
+                  format:
+                    type: number
+                - label: Blocked %
+                  query: 100 * sum(pihole_ads_blocked_today) / sum(pihole_dns_queries_all_types)
+                  format:
+                    type: number
+                    suffix: "%"
+                    options:
+                      maximumFractionDigits: 1
+                - label: Gravity
+                  query: max(pihole_domains_being_blocked)
+                  format:
+                    type: number
 
     - Monitoring & Management:
         - Grafana:
@@ -73,6 +101,11 @@ data:
         - Nestledger:
             icon: mdi-chart-donut
             href: https://nestledger.home.jonahsserver.com/
+
+    - AI:
+      - Comfy-UI:
+          icon: comfyui.png
+          href: https://comfy-ui.home.jonahsserver.com/
 
     - Security:
         - Vaultwarden:
