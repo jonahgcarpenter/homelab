@@ -10,7 +10,7 @@ Both sites are (soon to be) managed from this repository with Flux CD.
 ## Oswald
 
 <p align="center">
-  <img width="100%" alt="Server Rack" src="https://github.com/user-attachments/assets/cef38747-6132-4cb6-8416-ddac41e4cb69" />
+  <img width="100%" alt="Oswald's Rack" src="https://github.com/user-attachments/assets/50f00ad6-458b-4121-8b14-816a20bccf15" />
 </p>
 
 ## Oswald Hardware
@@ -91,6 +91,14 @@ Both sites are (soon to be) managed from this repository with Flux CD.
 - 8GB Ram
 - 128GB SSD
 
+### [PVE 1]([https://pcpartpicker.com/user/HeyItsJonah/saved/KfvZzy](https://www.dell.com/support/manuals/en-us/precision-3660-workstation/prec_3660t_ss/processors?guid=guid-b63c91e9-e525-4c89-8d9c-8e15fb8a132e&lang=en-us))
+
+- Intel i7 13700K 12C/24T 3.4GHz
+- 4x32GB 4800MHz DDR5
+- 2TB 2.5" SATA SSD
+- 256GB NVMe
+- PNY RTX 4060Ti 16GB VRAM
+
 ### [PVE 0](https://pcpartpicker.com/user/HeyItsJonah/saved/KfvZzy)
 
 <p align="left">
@@ -150,4 +158,4 @@ Both sites are (soon to be) managed from this repository with Flux CD.
 - 500GB NVMe
 - 2x2TB 3.5" Drive
 - NVIDIA Quadro P2000
-- RTX 3060Ti 8GB
+- MSI RTX 3060Ti 8GB VRAM
