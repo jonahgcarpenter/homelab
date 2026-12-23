@@ -91,7 +91,7 @@ Both sites are (soon to be) managed from this repository with Flux CD.
 - 8GB Ram
 - 128GB SSD
 
-### [PVE 1]([https://pcpartpicker.com/user/HeyItsJonah/saved/KfvZzy](https://www.dell.com/support/manuals/en-us/precision-3660-workstation/prec_3660t_ss/processors?guid=guid-b63c91e9-e525-4c89-8d9c-8e15fb8a132e&lang=en-us))
+### [PVE 1](https://www.dell.com/support/manuals/en-us/precision-3660-workstation/prec_3660t_ss/processors?guid=guid-b63c91e9-e525-4c89-8d9c-8e15fb8a132e&lang=en-us)
 
 - Intel i7 13700K 12C/24T 3.4GHz
 - 4x32GB 4800MHz DDR5
