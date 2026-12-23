@@ -93,6 +93,11 @@ Both sites are (soon to be) managed from this repository with Flux CD.
 
 ### [PVE 1](https://www.dell.com/support/manuals/en-us/precision-3660-workstation/prec_3660t_ss/processors?guid=guid-b63c91e9-e525-4c89-8d9c-8e15fb8a132e&lang=en-us)
 
+<p align="left">
+  <img src="https://img.shields.io/badge/Proxmox-E57000?style=for-the-badge&logo=proxmox&logoColor=white" alt="Proxmox"/>
+  <img src="https://img.shields.io/badge/ComfyUI-1F6FEB?style=for-the-badge" alt="ComfyUI"/>
+</p>
+
 - Intel i7 13700K 12C/24T 3.4GHz
 - 4x32GB 4800MHz DDR5
 - 2TB 2.5" SATA SSD
@@ -150,7 +155,6 @@ Both sites are (soon to be) managed from this repository with Flux CD.
   <img src="https://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white" alt="Ollama"/>
   <img src="https://img.shields.io/badge/Homepage-111111?style=for-the-badge&logo=homepage&logoColor=white" alt="Homepage"/>
   <img src="https://img.shields.io/badge/Wyoming-2C3E50?style=for-the-badge" alt="Wyoming"/>
-  <img src="https://img.shields.io/badge/ComfyUI-1F6FEB?style=for-the-badge" alt="ComfyUI"/>
 </p>
 
 - Intel Xeon W-2135 6C/12T 3.7GHz
