@@ -8,3 +8,4 @@ resources:
   - ./truenas
   - ./kvm
   - ./pelican-wing
+  - ./comfy-ui
