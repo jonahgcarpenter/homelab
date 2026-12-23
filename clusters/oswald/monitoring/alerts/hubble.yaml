@@ -10,13 +10,13 @@ spec:
       rules:
         # Lateral Movement / Policy Denials
         - alert: HubblePolicyDenied
-          expr: sum(rate(hubble_drop_total{reason="POLICY_DENIED"}[5m])) > 5
+          expr: sum by (node) (rate(hubble_drop_total{reason="POLICY_DENIED"}[5m])) > 5
           for: 5m
           labels:
             severity: warning
           annotations:
-            summary: "High rate of policy drops detected in the cluster"
-            description: 'The cluster is experiencing a surge in Policy Denied dropped packets ({{ $value | printf "%.1f" }} per second).'
+            summary: "High Cilium policy-denied rate on {{ $labels.node }}"
+            description: "Cilium is denying {{ $value | printf \"%.1f\" }} packets/s on {{ $labels.node }} (threshold: 5/s for 5m)."
 
         # Unexpected VLAN Traffic
         - alert: HubbleVlanIngressDropsHigh
@@ -28,15 +28,15 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: 'High ingress VLAN drop rate from {{ if $labels.source_ip }}{{ $labels.source_ip }}{{ else }}a non-IP source{{ end }} on {{ $labels.node }}'
-            description: 'Cilium is dropping {{ $value | printf "%.1f" }} VLAN packets per second on {{ $labels.node }} from {{ if $labels.source_ip }}{{ $labels.source_ip }}{{ else }}an ARP or non-IP source{{ end }} to {{ if $labels.destination_ip }}{{ $labels.destination_ip }}{{ else }}an unknown or broadcast destination{{ end }} (protocol={{ $labels.protocol }}, direction={{ $labels.traffic_direction }}, reason={{ $labels.reason }}).'
+            summary: 'High ingress VLAN drop rate on {{ $labels.node }} from {{ if $labels.source_ip }}{{ $labels.source_ip }}{{ else }}a non-IP source{{ end }}'
+            description: 'Cilium is dropping {{ $value | printf "%.1f" }} packets/s on {{ $labels.node }} from {{ if $labels.source_ip }}{{ $labels.source_ip }}{{ else }}an ARP or non-IP source{{ end }} to {{ if $labels.destination_ip }}{{ $labels.destination_ip }}{{ else }}an unknown or broadcast destination{{ end }} (protocol={{ $labels.protocol }}, direction={{ $labels.traffic_direction }}, reason={{ $labels.reason }}; threshold: 20/s for 5m).'
 
         # Command & Control / Exfiltration (DNS)
         - alert: HubbleHighNXDomainRate
-          expr: sum(rate(hubble_dns_responses_total{rcode="Non-Existent Domain"}[5m])) > 10
+          expr: sum by (source_workload, query) (rate(hubble_dns_responses_total{rcode="Non-Existent Domain"}[5m])) > 10
           for: 5m
           labels:
             severity: critical
           annotations:
-            summary: "High Non-Existent Domain rate for {{ $labels.source_workload }}"
-            description: "Workload {{ $labels.source_workload }} is aggressively querying a non-existent domain ({{ $labels.query }}). This is highly indicative of malware C2 beaconing or a misconfigured app."
+            summary: "High NXDOMAIN rate from {{ $labels.source_workload }}"
+            description: "Workload {{ $labels.source_workload }} is querying non-existent domain {{ $labels.query }} at {{ $value | printf \"%.1f\" }} responses/s (threshold: 10/s for 5m). This may indicate malware C2 beaconing or a misconfigured app."

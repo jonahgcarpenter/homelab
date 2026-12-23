@@ -15,5 +15,5 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "Critical eBPF map pressure on node {{ $labels.node }}"
-            description: "The eBPF map pressure on node {{ $labels.node }} has reached {{ $value | humanizePercentage }}. If this reaches 100%, Cilium will begin failing to apply security policies or drop traffic."
+            summary: "Cilium eBPF map pressure high on {{ $labels.node }}"
+            description: "eBPF map pressure on {{ $labels.node }} is {{ $value | humanizePercentage }} (threshold: 80% for 5m). At 100%, Cilium may fail to apply security policies or drop traffic."

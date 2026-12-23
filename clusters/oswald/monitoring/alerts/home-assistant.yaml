@@ -16,21 +16,21 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "Home Assistant is down"
-            description: "Prometheus has been unable to scrape the Home Assistant exporter for over 2 minutes."
+            summary: "{{ $labels.device }} is down"
+            description: "Prometheus has been unable to scrape the {{ $labels.device }} exporter at {{ $labels.instance }} for over 2m."
 
         # HOME ASSISTANT CPU HIGH (75%)
         - alert: HomeAssistantCpuHigh
           expr: |
             (
-              1 - avg(rate(node_cpu_seconds_total{job="has-exporter", mode="idle"}[5m]))
+              1 - avg by (device, instance) (rate(node_cpu_seconds_total{job="has-exporter", mode="idle"}[5m]))
             ) * 100 > 75
           for: 10m
           labels:
             severity: warning
           annotations:
-            summary: "Home Assistant CPU usage high"
-            description: "Home Assistant has a CPU usage of {{ $value | humanize }}% (Threshold: 75%)."
+            summary: "{{ $labels.device }} CPU usage high"
+            description: "CPU usage on {{ $labels.device }} is {{ $value | printf \"%.1f\" }}% (threshold: 75% for 10m)."
 
         # HOME ASSISTANT MEMORY HIGH (75%)
         - alert: HomeAssistantMemoryHigh
@@ -46,5 +46,5 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "Home Assistant memory usage high"
-            description: "Home Assistant has a memory usage of {{ $value | humanize }}% (Threshold: 75%)."
+            summary: "{{ $labels.device }} memory usage high"
+            description: "Memory usage on {{ $labels.device }} is {{ $value | printf \"%.1f\" }}% (threshold: 75% for 10m)."

@@ -10,14 +10,13 @@ spec:
       rules:
         # Unifi Device Offline
         - alert: UniFiDeviceOffline
-          expr: >
-            unpoller_device_uptime_seconds == 0
+          expr: unpoller_device_uptime_seconds == 0
           for: 1m
           labels:
             severity: critical
           annotations:
-            summary: "UniFi Device Offline: {{ $labels.name }}"
-            description: "The device {{ $labels.name }} ({{ $labels.mac }}) at site {{ $labels.site_name }} has dropped off the network."
+            summary: "UniFi device {{ $labels.name }} is offline"
+            description: "Device {{ $labels.name }} ({{ $labels.mac }}, {{ $labels.type }}) at site {{ $labels.site_name }} has dropped off the network (threshold: 1m)."
 
         # Infrastructure Port Anomalies (Flapping or STP loops)
         - alert: InfrastructurePortAnomaly
@@ -26,13 +25,13 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "Port Anomaly Detected: '{{ $labels.name }}'"
-            description: "The infrastructure port '{{ $labels.name }}' on {{ $labels.device_name }} is reporting a {{ $labels.anomaly_type }} anomaly. Check the physical cable or network topology."
+            summary: "Port anomaly detected on {{ $labels.name }}"
+            description: "Port '{{ $labels.name }}' on {{ $labels.device_name }} is reporting a {{ $labels.anomaly_type }} anomaly (threshold: 1m). Check cabling and network topology."
 
         # Port Link Speed Downgraded (e.g., 2.5GbE -> 1GbE or 1GbE -> FE)
         # Excludes my desktop since this is shutdown normally
         - alert: UniFiPortSpeedDegraded
-          expr: >
+          expr: |
             unpoller_device_port_port_speed_bps{port_id!="USW Pro Max 24 PoE Port 1"} > 0
             and
             unpoller_device_port_port_speed_bps < max_over_time(unpoller_device_port_port_speed_bps[7d])
@@ -40,28 +39,27 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "Port Link Speed Degraded: '{{ $labels.name }}'"
-            description: >-
-              '{{ $labels.port_id }}' is currently negotiating at {{ reReplaceAll "([kMGTPE])$" " $1" (humanize $value) }}bps. This is lower than its 7-day historical maximum, indicating a likely physical layer issue (bad cable/termination) or a downgraded device.
+            summary: "Port speed degraded on {{ $labels.port_id }}"
+            description: '{{ $labels.port_id }} on {{ $labels.name }} at site {{ $labels.site_name }} is negotiating at {{ reReplaceAll "([kMGTPE])$" " $1" (humanize $value) }}bps, below its 7-day maximum (threshold: below max for 5m). Check cabling/termination or the connected device.'
 
         # UniFi Device CPU High
         - alert: UniFiDeviceCpuHigh
-          expr: >
+          expr: |
             unpoller_device_cpu_utilization_ratio{name=~"(Dream Machine Special Edition|USW Pro Max 24 PoE)", type=~"usw|udm|udmp"} > 0.80
           for: 10m
           labels:
             severity: warning
           annotations:
-            summary: "UniFi device CPU usage high: {{ $labels.name }}"
-            description: "'{{ $labels.name }}' has sustained CPU usage of {{ $value | humanizePercentage }} for more than 10 minutes (threshold: 80%)."
+            summary: "UniFi device {{ $labels.name }} CPU usage high"
+            description: "CPU usage on {{ $labels.name }} is {{ $value | humanizePercentage }} (threshold: 80% for 10m)."
 
         # UniFi Device Memory High
         - alert: UniFiDeviceMemoryHigh
-          expr: >
+          expr: |
             unpoller_device_memory_utilization_ratio{name=~"(Dream Machine Special Edition|USW Pro Max 24 PoE)", type=~"usw|udm|udmp"} > 0.85
           for: 10m
           labels:
             severity: warning
           annotations:
-            summary: "UniFi device memory usage high: {{ $labels.name }}"
-            description: "'{{ $labels.name }}' has sustained memory usage of {{ $value | humanizePercentage }} for more than 10 minutes (threshold: 85%)."
+            summary: "UniFi device {{ $labels.name }} memory usage high"
+            description: "Memory usage on {{ $labels.name }} is {{ $value | humanizePercentage }} (threshold: 85% for 10m)."

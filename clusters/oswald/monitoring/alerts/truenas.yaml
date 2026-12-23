@@ -15,8 +15,8 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "TrueNAS exporter is down"
-            description: "Prometheus has been unable to scrape the TrueNAS exporter at {{ $labels.instance }} for over 5 minutes."
+            summary: "{{ $labels.device }} exporter is down"
+            description: "Prometheus has been unable to scrape the {{ $labels.device }} exporter at {{ $labels.instance }} for over 5m."
 
         - alert: TrueNASApiUnavailable
           expr: |
@@ -27,8 +27,8 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "TrueNAS API is unavailable"
-            description: "The exporter is reachable, but it has been unable to communicate with the TrueNAS API for over 5 minutes."
+            summary: "{{ $labels.device }} API is unavailable"
+            description: "The exporter at {{ $labels.instance }} is reachable, but it has been unable to communicate with the {{ $labels.device }} API for over 5m."
 
         - alert: TrueNASPoolUnhealthy
           expr: |
@@ -37,8 +37,8 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "TrueNAS pool {{ $labels.pool }} is unhealthy"
-            description: "Pool {{ $labels.pool }} has reported status {{ $labels.status }} for over 2 minutes."
+            summary: "{{ $labels.device }} pool {{ $labels.pool }} is unhealthy"
+            description: "Pool {{ $labels.pool }} has reported status {{ $labels.status }} for over 2m."
 
         - alert: TrueNASPoolCapacityCritical
           expr: |
@@ -51,20 +51,20 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "TrueNAS pool {{ $labels.pool }} is critically full"
-            description: "Pool {{ $labels.pool }} has been {{ $value | humanizePercentage }} full for over 10 minutes."
+            summary: "{{ $labels.device }} pool {{ $labels.pool }} is critically full"
+            description: "Pool {{ $labels.pool }} is {{ $value | humanizePercentage }} full (threshold: 90% for 10m)."
 
         - alert: TrueNASVdevErrors
           expr: |
-            sum by (instance, pool, vdev, type) (
+            sum by (device, instance, pool, vdev, type) (
               truenas_pool_vdev_error_count{job="truenas-exporter"}
             ) > 0
           for: 5m
           labels:
             severity: critical
           annotations:
-            summary: "TrueNAS VDev errors detected on {{ $labels.vdev }}"
-            description: "Pool {{ $labels.pool }} VDev {{ $labels.vdev }} has {{ $value | humanize }} {{ $labels.type }} errors."
+            summary: "{{ $labels.device }} VDev errors on {{ $labels.pool }}/{{ $labels.vdev }}"
+            description: "Pool {{ $labels.pool }} VDev {{ $labels.vdev }} has {{ $value | humanize }} {{ $labels.type }} errors (threshold: >0 for 5m)."
 
         - alert: TrueNASPoolScrubErrors
           expr: |
@@ -73,8 +73,8 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "TrueNAS pool {{ $labels.pool }} scrub found errors"
-            description: "The last scrub of pool {{ $labels.pool }} found {{ $value | humanize }} errors."
+            summary: "{{ $labels.device }} pool {{ $labels.pool }} scrub found errors"
+            description: "The last scrub of pool {{ $labels.pool }} found {{ $value | humanize }} errors (threshold: >0 for 2m)."
 
         - alert: TrueNASBootPoolUnhealthy
           expr: |
@@ -83,8 +83,8 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "TrueNAS boot pool is unhealthy"
-            description: "The TrueNAS boot pool has reported an unhealthy state for over 5 minutes."
+            summary: "{{ $labels.device }} boot pool is unhealthy"
+            description: "The {{ $labels.device }} boot pool has reported an unhealthy state for over 5m."
 
         - alert: TrueNASBootPoolScrubErrors
           expr: |
@@ -93,8 +93,8 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "TrueNAS boot pool scrub found errors"
-            description: "The last boot-pool scrub found {{ $value | humanize }} errors."
+            summary: "{{ $labels.device }} boot pool scrub found errors"
+            description: "The last {{ $labels.device }} boot pool scrub found {{ $value | humanize }} errors (threshold: >0 for 2m)."
 
         - alert: TrueNASBootPoolCapacityCritical
           expr: |
@@ -103,8 +103,8 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "TrueNAS boot pool is critically full"
-            description: "The boot pool has been {{ $value | humanizePercentage }} full for over 10 minutes."
+            summary: "{{ $labels.device }} boot pool is critically full"
+            description: "The {{ $labels.device }} boot pool is {{ $value | humanizePercentage }} full (threshold: 90% for 10m)."
 
         - alert: TrueNASCriticalAlert
           expr: |
@@ -118,8 +118,8 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "TrueNAS reported a {{ $labels.level }} alert"
-            description: "{{ $labels.message }}"
+            summary: "{{ $labels.device }} {{ $labels.level }} alert"
+            description: "{{ $labels.message }} (active for 2m)."
 
         - alert: TrueNASReplicationFailed
           expr: |
@@ -135,8 +135,8 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "TrueNAS replication job failed"
-            description: "{{ $labels.message }}"
+            summary: "{{ $labels.device }} replication job failed"
+            description: "{{ $labels.message }} (active for 1m)."
 
         - alert: TrueNASPoolCapacityWarning
           expr: |
@@ -159,8 +159,8 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "TrueNAS pool {{ $labels.pool }} capacity is high"
-            description: "Pool {{ $labels.pool }} has been {{ $value | humanizePercentage }} full for over 15 minutes."
+            summary: "{{ $labels.device }} pool {{ $labels.pool }} capacity is high"
+            description: "Pool {{ $labels.pool }} is {{ $value | humanizePercentage }} full (threshold: 80% for 15m)."
 
         - alert: TrueNASPoolScrubStale
           expr: |
@@ -174,8 +174,8 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "TrueNAS pool {{ $labels.pool }} scrub is stale"
-            description: "Pool {{ $labels.pool }} has not completed a scrub in {{ $value | humanizeDuration }}."
+            summary: "{{ $labels.device }} pool {{ $labels.pool }} scrub is stale"
+            description: "Pool {{ $labels.pool }} has not completed a scrub in {{ $value | humanizeDuration }} (threshold: 45d for 1h)."
 
         - alert: TrueNASBootPoolCapacityWarning
           expr: |
@@ -190,8 +190,8 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "TrueNAS boot pool capacity is high"
-            description: "The boot pool has been {{ $value | humanizePercentage }} full for over 15 minutes."
+            summary: "{{ $labels.device }} boot pool capacity is high"
+            description: "The {{ $labels.device }} boot pool is {{ $value | humanizePercentage }} full (threshold: 80% for 15m)."
 
         - alert: TrueNASServiceDown
           expr: |
@@ -203,8 +203,8 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "TrueNAS {{ $labels.service }} service is down"
-            description: "The expected TrueNAS {{ $labels.service }} service has been stopped for over 5 minutes."
+            summary: "{{ $labels.device }} {{ $labels.service }} service is down"
+            description: "The expected {{ $labels.device }} {{ $labels.service }} service has been stopped for over 5m."
 
         - alert: TrueNASNativeWarning
           expr: |
@@ -218,8 +218,8 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "TrueNAS reported a warning"
-            description: "{{ $labels.message }}"
+            summary: "{{ $labels.device }} {{ $labels.level }} alert"
+            description: "{{ $labels.message }} (active for 5m)."
 
         - alert: TrueNASSnapshotTaskFailed
           expr: |
@@ -231,5 +231,5 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "TrueNAS snapshot task failed for {{ $labels.dataset }}"
-            description: "The snapshot task for dataset {{ $labels.dataset }} has reported state {{ $labels.state }} for over 5 minutes."
+            summary: "{{ $labels.device }} snapshot task failed for {{ $labels.dataset }}"
+            description: "Snapshot task for dataset {{ $labels.dataset }} has reported state {{ $labels.state }} for over 5m."

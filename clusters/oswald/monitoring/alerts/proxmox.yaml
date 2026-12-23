@@ -34,7 +34,7 @@ spec:
             severity: critical
           annotations:
             summary: "Proxmox guest {{ $labels.name }} on {{ $labels.node }} is down"
-            description: "The Proxmox {{ $labels.type }} '{{ $labels.name }}' (ID: {{ $labels.id }}) on {{ $labels.node }} is not running and was running for the majority of the previous 24 hours."
+            description: "The Proxmox {{ $labels.type }} '{{ $labels.name }}' (ID: {{ $labels.id }}) on {{ $labels.node }} is not running (threshold: down for 5m; was running for most of the previous 24h)."
 
         # Notifies if Host CPU usage is >75% for 10mins
         - alert: ProxmoxHostCpuHigh
@@ -49,9 +49,9 @@ spec:
             severity: warning
           annotations:
             summary: "Proxmox host {{ $labels.name }} CPU usage high"
-            description: "Host '{{ $labels.name }}' (ID: {{ $labels.id }}) has a CPU usage of {{ $value | humanizePercentage }}."
+            description: "CPU usage on host '{{ $labels.name }}' (ID: {{ $labels.id }}) is {{ $value | humanizePercentage }} (threshold: 75% for 10m)."
 
-        # Notifies if Host disk usage is >75% for 5mins
+        # Notifies if Host storage usage is >75% for 5mins
         - alert: ProxmoxHostStorageHigh
           expr: |
             (
@@ -68,7 +68,7 @@ spec:
             severity: warning
           annotations:
             summary: "Proxmox storage {{ $labels.storage }} on {{ $labels.node }} usage high"
-            description: "The Proxmox storage pool '{{ $labels.storage }}' (ID: {{ $labels.id }}) on {{ $labels.node }} has disk usage of {{ $value | humanizePercentage }} (Threshold: 80%)."
+            description: "Storage pool '{{ $labels.storage }}' (ID: {{ $labels.id }}) on {{ $labels.node }} is {{ $value | humanizePercentage }} full (threshold: 75% for 5m)."
 
         # Notifies if Host RAM usage is >75% for 10mins
         - alert: ProxmoxHostMemoryHigh
@@ -87,7 +87,7 @@ spec:
             severity: warning
           annotations:
             summary: "Proxmox host {{ $labels.name }} memory usage high"
-            description: "Host '{{ $labels.name }}' (ID: {{ $labels.id }}) has a memory usage of {{ $value | humanizePercentage }}."
+            description: "Memory usage on host '{{ $labels.name }}' (ID: {{ $labels.id }}) is {{ $value | humanizePercentage }} (threshold: 75% for 10m)."
 
         # Notifies if Guest CPU usage is >75% for 10mins
         - alert: ProxmoxGuestCpuHigh
@@ -110,7 +110,7 @@ spec:
             severity: warning
           annotations:
             summary: "Proxmox guest {{ $labels.name }} on {{ $labels.node }} CPU usage high"
-            description: "The Proxmox {{ $labels.type }} '{{ $labels.name }}' (ID: {{ $labels.id }}) on {{ $labels.node }} has a CPU usage of {{ $value | humanizePercentage }}."
+            description: "CPU usage on Proxmox {{ $labels.type }} '{{ $labels.name }}' (ID: {{ $labels.id }}) is {{ $value | humanizePercentage }} (threshold: 75% for 10m)."
 
         # Notifies if LXC RAM usage is >75% for 10mins
         - alert: ProxmoxLxcGuestMemoryHigh
@@ -133,7 +133,7 @@ spec:
             severity: warning
           annotations:
             summary: "Proxmox LXC {{ $labels.name }} on {{ $labels.node }} memory usage high"
-            description: "The Proxmox LXC '{{ $labels.name }}' (ID: {{ $labels.id }}) on {{ $labels.node }} has memory usage of {{ $value | humanizePercentage }} (Threshold: 75%)."
+            description: "Memory usage on Proxmox LXC '{{ $labels.name }}' (ID: {{ $labels.id }}) is {{ $value | humanizePercentage }} (threshold: 75% for 10m)."
 
         # Notifies if VM RAM usage is >95% for 10mins
         - alert: ProxmoxVmGuestMemoryHigh
@@ -156,7 +156,7 @@ spec:
             severity: warning
           annotations:
             summary: "Proxmox VM {{ $labels.name }} on {{ $labels.node }} memory usage high"
-            description: "The Proxmox VM (QEMU) '{{ $labels.name }}' (ID: {{ $labels.id }}) on {{ $labels.node }} has memory usage of {{ $value | humanizePercentage }} (Threshold: 90%)."
+            description: "Memory usage on Proxmox VM '{{ $labels.name }}' (ID: {{ $labels.id }}) is {{ $value | humanizePercentage }} (threshold: 95% for 10m)."
 
         # Notifies if LXC disk usage is >80% for 5mins
         - alert: ProxmoxLxcGuestDiskHigh
@@ -179,7 +179,7 @@ spec:
             severity: warning
           annotations:
             summary: "Proxmox LXC {{ $labels.name }} on {{ $labels.node }} disk usage high"
-            description: "The Proxmox LXC '{{ $labels.name }}' (ID: {{ $labels.id }}) on {{ $labels.node }} has disk usage of {{ $value | humanizePercentage }} (Threshold: 80%)."
+            description: "Disk usage on Proxmox LXC '{{ $labels.name }}' (ID: {{ $labels.id }}) is {{ $value | humanizePercentage }} (threshold: 80% for 5m)."
 
         # Notifies if CPU is >80C for 5mins
         - alert: ProxmoxCPUTempHigh
@@ -189,7 +189,7 @@ spec:
             severity: warning
           annotations:
             summary: "High CPU temperature on {{ $labels.node }}"
-            description: 'CPU package temperature on {{ $labels.node }} is {{ $value | printf "%.1f" }}°C (Threshold: 80°C).'
+            description: 'CPU package temperature on {{ $labels.node }} is {{ $value | printf "%.1f" }}°C (threshold: 80°C for 5m).'
 
         # Triggers if MB Temp >60C for 5mins
         - alert: ProxmoxMotherboardTempHigh
@@ -199,7 +199,7 @@ spec:
             severity: warning
           annotations:
             summary: "High motherboard temperature on {{ $labels.node }}"
-            description: 'System/motherboard temperature on {{ $labels.node }} is {{ $value | printf "%.1f" }}°C. Check case fans.'
+            description: 'System/motherboard temperature on {{ $labels.node }} is {{ $value | printf "%.1f" }}°C (threshold: 60°C for 5m). Check case fans.'
 
         # Triggers if NVMe >75C for 5mins
         - alert: ProxmoxNVMeTempHigh
@@ -209,7 +209,7 @@ spec:
             severity: warning
           annotations:
             summary: "High NVMe temperature on {{ $labels.node }}"
-            description: 'NVMe drive temperature on {{ $labels.node }} is {{ $value | printf "%.1f" }}°C (Threshold: 75°C).'
+            description: 'NVMe drive temperature on {{ $labels.node }} is {{ $value | printf "%.1f" }}°C (threshold: 75°C for 5m).'
 
         # Triggers if GPU >80C for 5mins
         - alert: ProxmoxGPUTempHigh
@@ -219,7 +219,7 @@ spec:
             severity: warning
           annotations:
             summary: "High GPU temperature on {{ $labels.node }}"
-            description: 'GPU temperature on {{ $labels.node }} is {{ $value | printf "%.1f" }}°C (Threshold: 80°C).'
+            description: 'GPU temperature on {{ $labels.node }} is {{ $value | printf "%.1f" }}°C (threshold: 80°C for 5m).'
 
         - alert: ProxmoxDiskSmartHealthFailed
           expr: |
@@ -229,7 +229,7 @@ spec:
             severity: critical
           annotations:
             summary: "SMART health check failed for {{ $labels.disk }} on {{ $labels.node }}"
-            description: "Disk {{ $labels.disk }} on {{ $labels.node }} has failed its SMART health assessment."
+            description: "Disk {{ $labels.disk }} on {{ $labels.node }} has failed its SMART health assessment (threshold: failed for 5m)."
 
         - alert: ProxmoxDiskMissing
           expr: |
@@ -261,7 +261,7 @@ spec:
             severity: critical
           annotations:
             summary: "A monitored Proxmox disk is missing on {{ $labels.node }}"
-            description: "SMART metrics are below the expected disk count for {{ $labels.node }} ({{ $value | humanize }} disks reported; expected 5 on oswald-pve-0 and 1 on oswald-pve-1)."
+            description: "SMART reported {{ $value | humanize }} disks on {{ $labels.node }}; expected 5 on oswald-pve-0 and 1 on oswald-pve-1 (threshold: 10m)."
 
         - alert: ProxmoxDiskPendingSectors
           expr: |
@@ -271,7 +271,7 @@ spec:
             severity: critical
           annotations:
             summary: "Pending sectors detected on {{ $labels.disk }} on {{ $labels.node }}"
-            description: "Disk {{ $labels.disk }} on {{ $labels.node }} has {{ $value | humanize }} sectors waiting to be remapped."
+            description: "Disk {{ $labels.disk }} on {{ $labels.node }} has {{ $value | humanize }} sectors waiting to be remapped (threshold: >0 for 5m)."
 
         - alert: ProxmoxDiskUncorrectableSectors
           expr: |
@@ -285,7 +285,7 @@ spec:
             severity: critical
           annotations:
             summary: "Uncorrectable sectors detected on {{ $labels.disk }} on {{ $labels.node }}"
-            description: "Disk {{ $labels.disk }} on {{ $labels.node }} has {{ $value | humanize }} uncorrectable sector errors."
+            description: "Disk {{ $labels.disk }} on {{ $labels.node }} has {{ $value | humanize }} uncorrectable sector errors (threshold: >0 for 5m)."
 
         - alert: ProxmoxDiskTemperatureCritical
           expr: |
@@ -299,7 +299,7 @@ spec:
             severity: critical
           annotations:
             summary: "Critical disk temperature on {{ $labels.disk }} on {{ $labels.node }}"
-            description: 'Disk {{ $labels.disk }} on {{ $labels.node }} has been at {{ $value | printf "%.1f" }}°C for over 5 minutes.'
+            description: 'Disk {{ $labels.disk }} on {{ $labels.node }} is at {{ $value | printf "%.1f" }}°C (threshold: 55°C for 5m).'
 
         - alert: ProxmoxSmartCollectorStale
           expr: |
@@ -309,7 +309,7 @@ spec:
             severity: warning
           annotations:
             summary: "SMART metrics are stale for {{ $labels.disk }} on {{ $labels.node }}"
-            description: "SMART collection for {{ $labels.disk }} on {{ $labels.node }} has not completed in {{ $value | humanizeDuration }}."
+            description: "SMART collection for {{ $labels.disk }} on {{ $labels.node }} has not completed in {{ $value | humanizeDuration }} (threshold: 15m for 5m)."
 
         - alert: ProxmoxDiskSmartUnavailable
           expr: |
@@ -321,7 +321,7 @@ spec:
             severity: warning
           annotations:
             summary: "SMART is unavailable for {{ $labels.disk }} on {{ $labels.node }}"
-            description: "SMART monitoring is unavailable or disabled for SATA disk {{ $labels.disk }} on {{ $labels.node }}."
+            description: "SMART monitoring is unavailable or disabled for SATA disk {{ $labels.disk }} on {{ $labels.node }} (threshold: 10m)."
 
         - alert: ProxmoxDiskReallocatedSectors
           expr: |
@@ -331,7 +331,7 @@ spec:
             severity: warning
           annotations:
             summary: "Reallocated sectors detected on {{ $labels.disk }} on {{ $labels.node }}"
-            description: "Disk {{ $labels.disk }} on {{ $labels.node }} has {{ $value | humanize }} reallocated sectors."
+            description: "Disk {{ $labels.disk }} on {{ $labels.node }} has {{ $value | humanize }} reallocated sectors (threshold: >0 for 10m)."
 
         - alert: ProxmoxDiskCrcErrorsIncreasing
           expr: |
@@ -341,7 +341,7 @@ spec:
             severity: warning
           annotations:
             summary: "CRC errors are increasing on {{ $labels.disk }} on {{ $labels.node }}"
-            description: "Disk {{ $labels.disk }} on {{ $labels.node }} recorded {{ $value | humanize }} additional UDMA CRC errors in the last hour. Check its data and power connections."
+            description: "Disk {{ $labels.disk }} on {{ $labels.node }} recorded {{ $value | humanize }} additional UDMA CRC errors in the last hour (threshold: >0 for 5m). Check its data and power connections."
 
         - alert: ProxmoxDiskTemperatureHigh
           expr: |
@@ -365,4 +365,4 @@ spec:
             severity: warning
           annotations:
             summary: "High disk temperature on {{ $labels.disk }} on {{ $labels.node }}"
-            description: 'Disk {{ $labels.disk }} on {{ $labels.node }} has been at {{ $value | printf "%.1f" }}°C for over 15 minutes.'
+            description: 'Disk {{ $labels.disk }} on {{ $labels.node }} is at {{ $value | printf "%.1f" }}°C (threshold: 45°C warning, 55°C critical; for 15m).'
