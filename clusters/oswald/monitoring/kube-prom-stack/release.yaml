@@ -15,7 +15,7 @@ spec:
         kind: HelmRepository
         name: prometheus-community
         namespace: monitoring
-      version: "96.9.5"
+      version: "96.11.0"
   values:
     kubeProxy:
       enabled: false
