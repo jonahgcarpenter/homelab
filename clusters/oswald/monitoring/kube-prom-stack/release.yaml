@@ -117,12 +117,14 @@ spec:
               - targets: ["truenas-exporter.monitoring.svc.cluster.local:9100"]
                 labels:
                   device: "TrueNAS"
-          - job_name: "llama-cpp-exporter"
+          - job_name: "xe-serve-exporter"
             authorization:
               type: Bearer
               credentials_file: /etc/prometheus/secrets/llm-api-key/token
             static_configs:
               - targets: ["192.168.4.189:8080"]
+                labels:
+                  model: "Qwen4-35B-A3B-Uncensored"
           - job_name: "frigate"
             metrics_path: "/api/metrics"
             static_configs:

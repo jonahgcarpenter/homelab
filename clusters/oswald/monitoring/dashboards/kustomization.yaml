@@ -17,4 +17,4 @@ resources:
   - unifi-gateway.yaml
   - unifi-switch.yaml
   - frigate.yaml
-  - llama-cpp.yaml
+  - xe-serve.yaml
