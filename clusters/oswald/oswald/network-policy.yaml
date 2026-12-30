@@ -7,6 +7,9 @@ spec:
   endpointSelector:
     matchLabels:
       app: oswald
+  egress:
+    - toEntities:
+        - all
   egressDeny:
     - toEndpoints:
         - matchLabels:
