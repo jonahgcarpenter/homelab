@@ -1,0 +1,13 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: oswald-block-longhorn
+  namespace: oswald
+spec:
+  endpointSelector:
+    matchLabels:
+      app: oswald
+  egressDeny:
+    - toEndpoints:
+        - matchLabels:
+            "k8s:io.kubernetes.pod.namespace": longhorn-system
