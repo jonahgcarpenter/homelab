@@ -21,3 +21,16 @@ spec:
     - backups
   retain: 10
   concurrency: 1
+---
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: filesystem-trim
+spec:
+  cron: "0 4 * * *" # 11:00 PM CDT
+  task: "filesystem-trim"
+  groups:
+    - backups
+    - default
+  retain: 0
+  concurrency: 1
